@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-rFA35VOhmqWo8LjkL8iqqm0DGh+ee16jQgBAJAwN9sQ=' 'sha256-Ml/EwIXW5nuwqPDIbi91qkBSTb81YkzZK1PUHCCSlz0=' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ https://challenges.cloudflare.com https://js.stripe.com https://*.js.stripe.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' data: https://qghjmjbmpbpslfkwyqet.supabase.co https://cdn.jsdelivr.net https://raw.githubusercontent.com https://api.github.com https://api.pokemontcg.io https://tcgcsv.com https://api.pwnedpasswords.com https://challenges.cloudflare.com https://api.stripe.com https://link.com https://*.link.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src https://challenges.cloudflare.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-IMdAeRzRc2Ed6OXLNzsS/+m8pL5fvKWcuzwH76nIVeQ=' 'sha256-FtvXpj2SjCWzliqdYv+qNll+MSw5OgfJz1gAuQGVL7o=' 'sha256-Ml/EwIXW5nuwqPDIbi91qkBSTb81YkzZK1PUHCCSlz0=' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/dist/worker.min.js https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ https://challenges.cloudflare.com https://js.stripe.com https://*.js.stripe.com 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob:; connect-src 'self' data: https://qghjmjbmpbpslfkwyqet.supabase.co https://cdn.jsdelivr.net https://raw.githubusercontent.com https://api.github.com https://api.pokemontcg.io https://tcgcsv.com https://api.pwnedpasswords.com https://challenges.cloudflare.com https://api.stripe.com https://link.com https://*.link.com; worker-src 'self' blob:; child-src 'self' blob:; frame-src https://challenges.cloudflare.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="same-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Inventory Monitoring</title>
@@ -1416,9 +1416,32 @@ body.appin #main{animation:vtIn .7s cubic-bezier(.16,1,.3,1) both}
  @keyframes tapR{to{transform:scale(9);opacity:0}}
 }
 .home .acct:has(.acu),.home .hfoot{display:none!important}
+/* écran de chargement */
+#boot{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:var(--bg,#f8fafc);transition:opacity .5s cubic-bezier(.4,0,.2,1),visibility .5s,transform .6s cubic-bezier(.4,0,.2,1)}
+html[data-boot="out"] #boot{background:#0a0a0a;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px);background-size:32px 32px}
+#boot.off{opacity:0;visibility:hidden;transform:scale(1.04)}
+#boot .bt{display:flex;flex-direction:column;align-items:center;gap:16px;animation:bootIn .6s cubic-bezier(.16,1,.3,1) both}
+#boot .blg{position:relative;display:grid;place-items:center;width:96px;height:96px}
+#boot .blg img{position:relative;width:72px;height:72px;border-radius:20px;box-shadow:0 18px 40px -12px rgba(79,70,229,.45);animation:bootBreath 1.8s ease-in-out infinite}
+#boot .brg{position:absolute;inset:0;border-radius:28px;background:conic-gradient(from 0deg,transparent 0 70%,#4f46e5 85%,#a5b4fc 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:3px;animation:bootSpin 1.1s linear infinite}
+html[data-boot="out"] #boot .brg{background:conic-gradient(from 0deg,transparent 0 70%,#a78b71 85%,#e8d5b7 100%)}
+html[data-boot="out"] #boot .blg img{box-shadow:0 18px 40px -12px rgba(232,213,183,.35)}
+#boot b{font:800 17px/1.1 "DM Sans",Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--tx,#0f172a);text-align:center}
+#boot b small{display:block;margin-top:3px;font:600 10px Inter,system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--mut,#64748b)}
+html[data-boot="out"] #boot b{color:#fafafa}html[data-boot="out"] #boot b small{color:#c9b8a0}
+#boot .bbar{position:relative;display:block;width:120px;height:3px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--mut,#64748b) 18%,transparent)}
+#boot .bbar i{position:absolute;inset:0 auto 0 0;width:40%;border-radius:3px;background:linear-gradient(90deg,#4f46e5,#a5b4fc);animation:bootBar 1.2s cubic-bezier(.4,0,.2,1) infinite}
+html[data-boot="out"] #boot .bbar i{background:linear-gradient(90deg,#a78b71,#e8d5b7)}
+@keyframes bootIn{from{opacity:0;transform:translateY(8px) scale(.96)}}
+@keyframes bootBreath{50%{transform:scale(.94)}}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+@keyframes bootBar{0%{transform:translateX(-110%)}100%{transform:translateX(280%)}}
+@media (prefers-reduced-motion:reduce){#boot *{animation:none!important}#boot{transition:opacity .2s}}
 </style>
+<script>try{var u=JSON.parse(localStorage.getItem('cv_ui')||'{}'),d=document.documentElement;d.setAttribute('data-theme',u.theme=='dark'?'dark':'light');d.setAttribute('data-boot',localStorage.getItem('cv_sb')?'in':'out')}catch(e){}</script>
 </head>
 <body>
+<div id="boot" aria-hidden="true"><div class="bt"><span class="blg"><i class="brg"></i><img src="icons/icon-192.png" alt="" width="72" height="72"></span><b>Inventory<small>Monitoring</small></b><i class="bbar"><i></i></i></div></div>
 <div id="main"></div><div id="sheet"></div>
 <input type="file" accept="image/*" id="bgi" hidden><input type="file" accept="image/*" id="lgi" hidden><input type="file" accept=".csv,text/csv" id="cri" hidden><input type="file" accept=".csv,text/csv" id="crp" hidden><input type="file" accept=".csv,text/csv,.txt" id="fst" hidden><input type="file" accept="image/*" capture="environment" id="ph" hidden><input type="file" accept=".json,application/json" id="fi" hidden><input type="file" accept="image/*" id="pi" hidden>
 <nav><button data-t="home"><span>⌂</span>Accueil</button><button data-t="buy"><span>＋</span>Acheter</button><button data-t="stock"><span>▤</span>Stock</button><button data-t="sv"><span>✓</span>Ventes</button><button data-t="gr"><span>★</span>Grading</button><button data-t="tr"><span>⇄</span>Échanges</button><button data-t="pl"><span>$</span>Bilan</button><button data-t="gx"><span>↗</span>Croissance</button><button data-t="ex"><span>¤</span>Dépenses</button><button data-t="log"><span>⏱</span>Suivi</button><button data-t="set"><span>⚙</span>Réglages</button></nav>
@@ -1551,7 +1574,7 @@ function vPl(){const inP=d=>{if(B.p=='all')return true;const x=new Date(d);if(B.
 
 const SW=[['','#2563eb'],['#7c3aed','#7c3aed'],['#e11d48','#e11d48'],['#ea580c','#ea580c'],['#059669','#059669'],['#0891b2','#0891b2'],['#db2777','#db2777']],uiB=(k,v,t)=>`<button class="chip ${UI[k]==v?'on':''}" data-a="ui" data-k="${k}" data-v="${v}">${t}</button>`;
 let SS='ev';
-const APP_UPDATED='2026-11-28T03:38:19-05:00';
+const APP_UPDATED='2026-11-28T14:25:36-05:00';
 const appUpd=()=>'Dernière mise à jour de l’app : '+new Date(APP_UPDATED).toLocaleString(LC(),{dateStyle:'long',timeStyle:'short'});
 const SECN={buy:'Acheter',stock:'Stock',sv:'Ventes',gr:'Grading',tr:'Échanges',pl:'Bilan',gx:'Croissance',ex:'Dépenses',log:'Suivi',set:'Réglages'};
 function goHome(){sheet=null;EE={id:''};CR.open=false;QS.open=TP.open=false;QS.on=false;tab='home';HS=true;HA=false;render()}
@@ -3164,7 +3187,10 @@ function applyImport(d){let a=0,b=0;
  (d.items||[]).forEach(x=>{if(S.items.some(y=>y.id==x.id)||(S.gone||[]).includes(x.id))b++;else{S.items.push(x);a++}});
  S.items.sort((p,q)=>q.date.localeCompare(p.date));save();return[a,b]}
 async function seed(){if(STANDALONE)return;try{const f=localStorage.getItem('cv_seed');if(f=='excel2')return;await new Promise(r=>setTimeout(r,3000));if(!f&&S.items.length)return;const r=await fetch('cardvendor-import.json');if(!r.ok)return;const d=await r.json(),[a]=applyImport(d);localStorage.setItem('cv_seed',d.seed||'1');flash('Données Excel importées ('+a+' cartes) ✓');bulkImg()}catch(e){}}
-if(STANDALONE)sbHash();applyUI();render();initSync();seed();if(STANDALONE){sbStart();setTimeout(()=>cdb().catch(()=>{}),4000)}
+var BOOTD=0,BOOT0=Date.now();
+function bootDone(){if(BOOTD)return;BOOTD=1;const go=()=>{const b=document.getElementById('boot');if(!b)return;render();b.classList.add('off');document.body.classList.add('appin');setTimeout(()=>{b.remove();document.body.classList.remove('appin')},900)};const w=Math.max(0,650-(Date.now()-BOOT0));Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,1500))]).then(()=>setTimeout(()=>requestAnimationFrame(go),w))}
+setTimeout(bootDone,3000);
+if(STANDALONE)sbHash();applyUI();render();initSync();seed();if(STANDALONE&&SBS){(async()=>{try{await sbStart();if(DBc)await Promise.race([sbPoll(),new Promise(r=>setTimeout(r,800))])}catch(e){}bootDone()})()}else bootDone();if(STANDALONE)setTimeout(()=>cdb().catch(()=>{}),4000)
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 </body>
