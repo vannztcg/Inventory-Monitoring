@@ -1,0 +1,72 @@
+{
+ "en_l1": {
+  "score": 1.0,
+  "heard": "Just did a card show. Did you actually make money?",
+  "text": "Just did a card show. Did you actually make money?"
+ },
+ "en_l2": {
+  "score": 1.0,
+  "heard": "Inventory monitoring tracks every card you buy, sell, and grade.",
+  "text": "Inventory Monitoring tracks every card you buy, sell, and grade."
+ },
+ "en_l3": {
+  "score": 0.88,
+  "heard": "Snap a card with SmartScan, name, set, and market price in seconds.",
+  "text": "Snap a card with Smart Scan. Name, set, and market price, in seconds."
+ },
+ "en_l4": {
+  "score": 0.621,
+  "heard": "Sold, Alugia First Edition, Saten, log it in two taps, $1,200 profit.",
+  "text": "Sold a Lugia first edition, PSA ten? Log it in two taps. Twelve hundred dollars profit."
+ },
+ "en_l5": {
+  "score": 1.0,
+  "heard": "Every card show gets its own report. Table, gas, hotel, food.",
+  "text": "Every card show gets its own report. Table, gas, hotel, food."
+ },
+ "en_l6": {
+  "score": 1.0,
+  "heard": "plus your stock value, your grading, and what's not moving.",
+  "text": "Plus your stock value, your grading, and what's not moving."
+ },
+ "en_l7": {
+  "score": 1.0,
+  "heard": "Inventory Monitoring, free to start, link in bio.",
+  "text": "Inventory Monitoring. Free to start. Link in bio."
+ },
+ "fr_l1": {
+  "score": 0.923,
+  "heard": "Tu reviens d'un car show, as-tu vraiment fait de l'argent ?",
+  "text": "Tu reviens d'un card show. As-tu vraiment fait de l'argent?"
+ },
+ "fr_l2": {
+  "score": 0.9,
+  "heard": "Inventory Monitoring Suite, chaque carte achetée, vendue et en gradation.",
+  "text": "Inventory Monitoring suit chaque carte achetée, vendue et en gradation."
+ },
+ "fr_l3": {
+  "score": 0.903,
+  "heard": "Smart Scan, une photo, et à le nom, le set et le prix du marché.",
+  "text": "Smart Scan : une photo, et t'as le nom, le set et le prix du marché."
+ },
+ "fr_l4": {
+  "score": 0.714,
+  "heard": "Ton Lugia première édition, sa 10, vendu, deux clics, 1200 dollars de profit.",
+  "text": "Ton Lugia première édition, PSA dix, vendu? Deux clics : mille deux cents dollars de profit."
+ },
+ "fr_l5": {
+  "score": 1.0,
+  "heard": "Chaque card-show a son propre bilan, table, essence, hôtel, bouffe !",
+  "text": "Chaque card show a son propre bilan : table, essence, hôtel, bouffe."
+ },
+ "fr_l6": {
+  "score": 1.0,
+  "heard": "plus ta valeur en stock, ta gradation et ce qui dort.",
+  "text": "Plus ta valeur en stock, ta gradation, et ce qui dort."
+ },
+ "fr_l7": {
+  "score": 1.0,
+  "heard": "Inventory Monitoring. Gratuit pour commencer. Le lien est dans la bio.",
+  "text": "Inventory Monitoring. Gratuit pour commencer. Le lien est dans la bio."
+ }
+}
