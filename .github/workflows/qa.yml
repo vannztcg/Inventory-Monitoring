@@ -1,0 +1,20 @@
+name: Vérif voix promo
+on:
+  push:
+    branches: [promo-voice]
+    paths: ['qa.py', '.github/workflows/qa.yml']
+permissions:
+  contents: write
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install faster-whisper && python qa.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out/qa.json && git commit -m "qa [skip ci]" && git push origin HEAD:promo-voice
