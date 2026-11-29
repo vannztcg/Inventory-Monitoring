@@ -134,4 +134,13 @@ src['jp'] = len(J)
 tot = sum(len(v) for v in want.values())
 print('tcgcsv', src['tcgcsv'], 'total', len(P), '/', tot)
 json.dump(PM, open('tools/pmap.json', 'w'), separators=(',', ':'), sort_keys=True)
-json.dump({'d': datetime.date.today().isoformat(), 'src': src, 'n': len(P), 'tot': tot, 'p': P, 'j': J}, open('prices.json', 'w'), separators=(',', ':'))
+FX = None
+try:
+    o = get('https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?recent=1')
+    FX = round(float(o['observations'][-1]['FXUSDCAD']['v']), 4)
+except Exception as e:
+    print('fx', e)
+    try: FX = json.load(open('prices.json')).get('fx')
+    except Exception: pass
+print('fx', FX)
+json.dump({'d': datetime.date.today().isoformat(), 'src': src, 'n': len(P), 'tot': tot, 'p': P, 'j': J, 'fx': FX}, open('prices.json', 'w'), separators=(',', ':'))
