@@ -7,7 +7,9 @@
 --   • Récompense seulement quand le filleul fait son PREMIER paiement.
 --   • Maximum 6 récompenses par parrain sur 12 mois.
 --   • Parrain sans abonnement Stripe : 1 mois de Pro gratuit ajouté automatiquement.
---   • Parrain abonné par Stripe : récompense « crédit » à appliquer par le propriétaire dans Stripe
+--   • Parrain abonné par Stripe : récompense « crédit » appliquée automatiquement par la fonction stripe-webhook
+--     (mensuel : coupon 100 % sur la prochaine facture ; annuel : crédit d’un mois au solde). Si Stripe refuse,
+--     elle reste dans la console pour le faire à la main
 --     (Clients › le client › Solde › Ajuster le solde : crédit d'un mois), puis « Appliquée » dans la console.
 
 create table if not exists public.ref_codes (
