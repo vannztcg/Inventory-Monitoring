@@ -63,6 +63,32 @@ Deno.serve(async (req) => {
 
   let body: Record<string, unknown> = {};
   try { body = await req.json(); } catch { /* corps vide */ }
+  // Renouvellement automatique : activer ou désactiver (cancel_at_period_end) sur l'abonnement du membre connecté
+  if (body.action === 'renew') {
+    const on = body.on === true;
+    try {
+      const [m] = await db()`select stripe_sub from public.members where email = ${email}`;
+      if (!m?.stripe_sub) return out(req, 404, { error: 'no_sub' });
+      const r = await fetch(`https://api.stripe.com/v1/subscriptions/${encodeURIComponent(m.stripe_sub)}`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${KEY}`, 'Stripe-Version': STRIPE_VERSION, 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ cancel_at_period_end: on ? 'false' : 'true' }),
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        console.error('renew', r.status, j?.error?.message);
+        return out(req, 502, { error: 'stripe', message: j?.error?.message || '' });
+      }
+      const end = j.cancel_at || (j.cancel_at_period_end ? (j.items?.data?.[0]?.current_period_end || j.current_period_end) : null);
+      const d = end ? new Date(end * 1000).toLocaleDateString('en-CA', { timeZone: 'America/Toronto' }) : null;
+      await db()`update public.members set cancel_at = ${d}, updated_at = now() where email = ${email} and stripe_sub = ${m.stripe_sub}`;
+      return out(req, 200, { ok: true, renew: !d, cancel_at: d });
+    } catch (e) {
+      console.error('renew', (e as Error)?.message);
+      return out(req, 500, { error: 'server' });
+    }
+  }
+
   const per = body.period === 'y' ? 'y' : body.period === 'm' ? 'm' : '';
   if (!per) return out(req, 400, { error: 'period' });
 
@@ -90,6 +116,11 @@ Deno.serve(async (req) => {
       client_reference_id: uid,
       integration_identifier: TAG,
     });
+    // Renouvellement automatique désactivé au paiement : la fonction stripe-webhook l'applique dès l'abonnement créé
+    if (body.renew === false) {
+      params.set('metadata[renew]', '0');
+      params.set('subscription_data[metadata][renew]', '0');
+    }
     const minute = Math.floor(Date.now() / 60_000);
     let s;
     if (m?.stripe_customer) {

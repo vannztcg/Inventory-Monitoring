@@ -149,6 +149,15 @@ Deno.serve(async (req) => {
       return reply(500, { error: "bad_event" });
     }
     try {
+      // Paiement fait avec le renouvellement automatique désactivé
+      const ev = JSON.parse(body), o = ev?.data?.object;
+      if (ev?.type === "checkout.session.completed" && o?.metadata?.renew === "0" && o?.subscription && KEY) {
+        await stripe("POST", "subscriptions/" + o.subscription, { cancel_at_period_end: "true" }, "norenew-" + o.subscription);
+      }
+    } catch (e) {
+      console.error("renouvellement", (e as Error).message);
+    }
+    try {
       await applyRewards();
     } catch (e) {
       console.error("parrainage", e);
