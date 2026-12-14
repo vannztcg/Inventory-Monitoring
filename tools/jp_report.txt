@@ -1,1 +1,1 @@
-sets=405 cards=30773 images=26531 placeholder=2 new_sets=281 new_cards=17412
+sets=406 cards=30852 images=26786 placeholder=2 new_sets=282 new_cards=17491
